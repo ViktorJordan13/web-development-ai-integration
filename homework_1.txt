@@ -1,0 +1,7 @@
+1. Smenete go SYSTEM_MESSAGE vo ai.js - dajte mu na AI-to druga uloga
+na primer gotvac, trener, nastavnik itn itn, i postavete 3 prasanja preku Postman.
+
+2. Pratete go ISTOTO prasanje 3 pati so "temperature": 0, pa 3 pati so "temperature": 1.
+Koja e razlikata vo odgovorite ?
+
+3. Sporedete gi inputTokens i outputTokens za kratko i za dolgo prasanje (prompt). Sto zabelezuvate ?

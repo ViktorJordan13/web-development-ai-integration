@@ -2,48 +2,51 @@
 require("dotenv").config();
 
 const express = require("express");
-const { chatWithAI } = require("./ai");
+const { expressjwt } = require("express-jwt");
+
+const { connect } = require("./pkg/db");
+const { handleChatRequest } = require("./handlers/aiController");
+const { signup, login } = require("./handlers/authHandler");
+const { getUsers } = require("./handlers/userController");
 
 const app = express();
 
 // ni ovozmozuva da citame JSON od req.body (bez ova req.body e undefined kaj POST baranjata)
 app.use(express.json());
 
+connect();
+
+app.use(
+    expressjwt({
+        secret: process.env.JWT_SECRET,
+        algorithms: ["HS256"],
+    }).unless({
+        path: ["/", "/api/auth/signup", "/api/auth/login", "/api/chat"],
+    })
+)
+
 app.get("/", (req, res) => {
     return res.send("AI backend-ot raboti!");
 });
 
-// POST /api/chat - go prakja prasanjeto do Cohere i go vrakja odgovorot.
-app.post("/api/chat", async(req, res) => {
-    try{
-        const prompt = (req.body.prompt || "").trim();
+// Authentication
 
-        if(!prompt){
-            return res.status(400).json({ error: "Prompt is required!"});
-        }
+app.post("/api/auth/signup", signup);
+app.post("/api/auth/login", login);
 
-        // ako ne pratime temperature, koristime 0.3
-        const temperature = req.body.temperature ?? 0.3
+// AI chat (od minatiot cas)
+app.post ("/api/chat", handleChatRequest)
 
-        if(typeof temperature !== "number" || temperature < 0 || temperature > 1){
-            return res.status(400).json({
-                error: "Temperature mora da bide broj pomegu 0 i 1!"
-            });
-        }
+// Users - samo admin
+app.get("/api/users", getUsers);
 
-        const result = await chatWithAI(prompt, temperature);
-
-        return res.status(200).json({
-            prompt,
-            temperature,
-            ...result,
-        });
-
-    }catch(err){
-        console.log(err);
-        // Cohere vrakja statusCode (401 = pogresen API key, 429 = premnogu baranja)
-        return res.status(err.statusCode || 500).json({ error: err.message});
+// Ako tokenot nedostasuva ili e nevaliden - vrakjame jasna JSON poraka
+app.use((err, req, res, next) => {
+    if(err.name === "UnauthorizedError"){
+        return res.status(401).json( { error: "Nevaliden ili nedostasuva token!"});
     }
+
+    return res.status(500).json({ error: err.message });
 });
 
 const PORT = process.env.PORT || 10000;

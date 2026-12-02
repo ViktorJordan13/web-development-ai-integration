@@ -1,4 +1,4 @@
-const { chatWithAI } = require("./ai");
+const { chatWithAI } = require("./aiSystem");
 
 //POST /api/chat - go prakja prasanjeto do Cohere i go vrakja odgovorot
 const handleChatRequest = async(req, res) => {

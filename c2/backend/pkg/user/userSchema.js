@@ -28,12 +28,12 @@ const userSchema = new mongoose.Schema({
 // Pred da se zacuva noviot user vo databazata - ja hashirame lozinkata
 // VAZNO: ova mora da bide PRED mongoose.model(...)inaku nema da se izvrsi
 
-userSchema("save", async function(){
+userSchema.pre("save", async function(){
     // this = dokumentot (userot) koj se zacuvuva
     if(!this.isModified("password")) return;
 
     // "1234" -> "$2b$12$kp...(dolg nerazbirliv tekst)"
-    this.password = await brypt.hash(this.password, 12);
+    this.password = await bcrypt.hash(this.password, 12);
 });
 
 const User =mongoose.model("User", userSchema);
@@ -44,7 +44,7 @@ const create = async(data) => {
 };
 
 const getByEmail = async(email) => {
-    return await User.find({ email: email.toLowerCase() });
+    return await User.findOne({ email: email.toLowerCase() });
 };
 
 const getAll = async () => {

@@ -53,22 +53,18 @@ exports.chatAboutSoils = async(req, res) => {
         // .join("\n") - bez nego AI-to dobiva edna izmesana niza, a ne podreden tekst
         const context = soils
             .map(
-                (s) => 
-                `- ${s.name} (${s.type}): pH ${s.ph}, humus ${s.humus}%, texture: ${s.texture},
-                color: ${s.color}, location: ${s.location}, sea level: ${s.seaLevel}m,
-                characteristics: ${s.characteristics}, cultures: ${s.culture.join(", ")}`  
+                (s) =>
+                    `- ${s.name} (${s.type}): pH ${s.ph}, humus ${s.humus}%, texture: ${s.texture}, color: ${s.color}, location: ${s.location}, sea level: ${s.seaLevel}m, characteristics: ${s.characteristics}, cultures: ${s.culture.join(", ")}`
             )
             .join("\n");
 
-        const systemMessage = `
-        
-        You are an expert on soils in Macedonia.
-        Answer ONLY by using the soil data below
-        If the answer is not in the data, say that you don't have that information.
-        Answer briefly and clearly, in the same language as the question
+        const systemMessage = `You are an expert on soils in Macedonia.
+            Answer ONLY by using the soil data below.
+            If the answer is not in the data, say that you don't have that information.
+            Answer briefly and clearly, in the same language as the question.
 
-        Soil data:
-        ${context}`;
+            Soil data:
+            ${context}`;
 
         // 3. GENERATE - niska temperature = drzi se do faktite
         const result = await chatWithAI(prompt, 0.2, systemMessage);

@@ -1,6 +1,6 @@
 const { getAll } = require("../pkg/user/userSchema");
 
-// GET api/api/user - samo ADMIN gi gleda site korisnici
+// GET /api/user - samo ADMIN gi gleda site korisnici
 // Primer za Role Based Access Control -> RBAC
 exports.getUsers = async( req, res ) => {
     try{

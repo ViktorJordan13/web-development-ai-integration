@@ -32,7 +32,7 @@ export default function Login() {
 
             <input type="email" placeholder="Email" value={email} onChange={(e) =>
                 setEmail(e.target.value)} required />
-            <input type="password" placeholder="Passwprd" value={password} onChange={(e) =>
+            <input type="password" placeholder="Password" value={password} onChange={(e) =>
                 setPassword(e.target.value)} required />
 
             {error && <p className="error">{error}</p>}

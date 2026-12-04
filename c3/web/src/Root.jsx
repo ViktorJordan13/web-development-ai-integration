@@ -19,12 +19,14 @@ export default function Root() {
                 {isLoggedIn ? (
                     <>
                         <Link to="/">Home</Link>
-                        <button onCLick={handleLogout}>Logout</button>
+                        <button onClick={handleLogout}>Logout</button>
                     </>
                 )   :
                     <Link to="/login">Login</Link>
             }
             </nav>
+
+            <Outlet />
         </>
-    )
+    );
 }

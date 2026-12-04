@@ -1,7 +1,7 @@
 const { getAll } = require("../pkg/user/userSchema");
 
 // GET api/api/user - samo ADMIN gi gleda site korisnici
-// Primer za Role Based Acess Control -> RBAC
+// Primer za Role Based Access Control -> RBAC
 exports.getUsers = async( req, res ) => {
     try{
         // req.auth - go polni express-jwt so podatocite od tokenot (payloadot)

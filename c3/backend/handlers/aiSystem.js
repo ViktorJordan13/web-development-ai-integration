@@ -13,11 +13,11 @@ const MODEL = "command-a-03-2025";
 const SYSTEM_MESSAGE="Ti si asistent na studentite od SEMOS Akademija. Odgovaraj kratko i jasno, na angliski jazik";
 
 //temperature: 0 = tocni, skoro isti odgovori ili 1 = kreativni, razlicni odgovori
-const chatWithAI = async(prompt, temperature, systeMessage = SYSTEM_MESSAGE) => {
+const chatWithAI = async(prompt, temperature, systemMessage = SYSTEM_MESSAGE) => {
     const response = await cohere.v2.chat({
         model: MODEL,
         messages: [
-            { role: "system", content: systeMessage },
+            { role: "system", content: systemMessage },
             { role: "user", content: prompt },
         ],
         temperature,

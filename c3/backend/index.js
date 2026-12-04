@@ -2,7 +2,7 @@
 require("dotenv").config();
 
 const express = require("express");
-const cors = app.use(cors());
+const cors = require("cors");
 const { expressjwt } = require("express-jwt");
 
 const { connect } = require("./pkg/db");
@@ -13,6 +13,10 @@ const { createSoil, getAllSoils, chatAboutSoils, addSampleSoils } = require("./h
 
 
 const app = express();
+
+// CORS mu dozvoluva na React( localhost: 5173) da prakja baranja do nasiot backend (localhost: 10000)
+// MORA da bide pred expressjwt
+app.use(cors());
 
 // ni ovozmozuva da citame JSON od req.body (bez ova req.body e undefined kaj POST baranjata)
 app.use(express.json());
@@ -44,7 +48,7 @@ app.post ("/api/chat", handleChatRequest)
 app.get("/api/users", getUsers);
 
 // Soils - baraat token
-app.get("/api/soils", getAllSoils);
+app.get("/api/soil", getAllSoils);
 app.post("/api/soil", createSoil);
 app.post("/api/soil/sample", addSampleSoils);
 app.post("/api/soil/chat", chatAboutSoils); //RAG

@@ -62,10 +62,10 @@ exports.chatAboutSoils = async(req, res) => {
 
         const systemMessage = `
         
-        You are an expeet on soils in Macedonia.
+        You are an expert on soils in Macedonia.
         Answer ONLY by using the soil data below
         If the answer is not in the data, say that you don't have that information.
-        Answer brefly and clearly, in the same language as the question
+        Answer briefly and clearly, in the same language as the question
 
         Soil data:
         ${context}`;
@@ -220,7 +220,7 @@ exports.addSampleSoils = async(req, res) => {
         const inserted = await addMany(sampleSoils);
 
         return res.status(201).json({
-            message: `Dodaeni se ${inserted.length} pocvi`,
+            message: `Dodadeni se ${inserted.length} pocvi`,
             data: inserted
         });
 
